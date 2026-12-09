@@ -1,0 +1,34 @@
+name: OmniLootEngine
+version: ${version}
+main: com.salyvn.omnilootengine.OmniLootEnginePlugin
+bootstrapper: com.salyvn.omnilootengine.OmniLootEngineBootstrap
+api-version: "1.21"
+author: SalyVn
+description: Modular Paper and Folia RPG loot engine uniting rarity light beams, bad-luck pity protection, rare drop announcements, drop tables, and admin GUI.
+folia-supported: true
+
+dependencies:
+  server:
+    MMOItems:
+      load: BEFORE
+      required: false
+    MythicLib:
+      load: BEFORE
+      required: false
+    MythicMobs:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omnilootengine.use:
+    description: View personal pity streaks and rarity rates via /omniloot
+    default: true
+  omnilootengine.admin:
+    description: Manage OmniLootEngine modules, rolls, resets, test drops, and reloads
+    default: op

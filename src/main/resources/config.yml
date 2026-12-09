@@ -1,0 +1,331 @@
+# OmniLootEngine configuration
+# Modular Paper and Folia RPG loot suite. Reload with /omniloot reload.
+
+modules:
+  loot-beams:
+    enabled: true
+  pity-tracker:
+    enabled: true
+  rare-announcer:
+    enabled: true
+  drop-tables:
+    enabled: true
+
+update-checker:
+  enabled: true
+  modrinth-slug: "omnilootengine"
+  spigot-resource-id: 0
+  notify-ops-on-join: true
+
+default-rarity: COMMON
+
+rarities:
+  COMMON:
+    order: 0
+    display: "Common"
+    color: "<gray>"
+    beam-color: "#b0b0b0"
+    glow-color: "#b0b0b0"
+    show-beam: false
+    announce: false
+    label-prefix: "&7"
+    icon: IRON_NUGGET
+  UNCOMMON:
+    order: 1
+    display: "Uncommon"
+    color: "<green>"
+    beam-color: "#4fe04f"
+    glow-color: "#4fe04f"
+    show-beam: false
+    announce: false
+    label-prefix: "&a"
+    icon: EMERALD
+  RARE:
+    order: 2
+    display: "Rare"
+    color: "<aqua>"
+    beam-color: "#4f8fff"
+    glow-color: "#4f8fff"
+    show-beam: true
+    announce: true
+    label-prefix: "&9"
+    icon: DIAMOND
+  EPIC:
+    order: 3
+    display: "Epic"
+    color: "<light_purple>"
+    beam-color: "#c04fff"
+    glow-color: "#c04fff"
+    show-beam: true
+    announce: true
+    label-prefix: "&5"
+    icon: AMETHYST_SHARD
+  LEGENDARY:
+    order: 4
+    display: "Legendary"
+    color: "<gold>"
+    beam-color: "#ffb028"
+    glow-color: "#ffb028"
+    show-beam: true
+    announce: true
+    label-prefix: "&6&l"
+    icon: NETHERITE_INGOT
+  MYTHIC:
+    order: 5
+    display: "Mythic"
+    color: "<red>"
+    beam-color: "#ff3b3b"
+    glow-color: "#ff3b3b"
+    show-beam: true
+    announce: true
+    label-prefix: "&c&l"
+    icon: NETHER_STAR
+
+fallback:
+  use-mmoitems: true
+  enchant-level-per-step: 8
+  enchant-heuristic:
+    enabled: true
+    total-level-threshold: 15
+    tier: RARE
+  materials:
+    NETHERITE_SWORD: LEGENDARY
+    NETHERITE_PICKAXE: LEGENDARY
+    NETHERITE_AXE: LEGENDARY
+    NETHERITE_HELMET: LEGENDARY
+    NETHERITE_CHESTPLATE: LEGENDARY
+    NETHERITE_LEGGINGS: LEGENDARY
+    NETHERITE_BOOTS: LEGENDARY
+    NETHERITE_INGOT: EPIC
+    NETHERITE_SCRAP: EPIC
+    DIAMOND: RARE
+    DIAMOND_SWORD: RARE
+    DIAMOND_PICKAXE: RARE
+    DIAMOND_CHESTPLATE: RARE
+    ENCHANTED_GOLDEN_APPLE: MYTHIC
+    NETHER_STAR: MYTHIC
+    ELYTRA: LEGENDARY
+    TOTEM_OF_UNDYING: EPIC
+    DRAGON_EGG: MYTHIC
+    EMERALD: UNCOMMON
+    GOLD_INGOT: UNCOMMON
+
+loot-beams:
+  min-rarity: RARE
+  show-name-label: true
+  beam-height: 3.0
+  beam-base-offset: 0.4
+  label-offset: 1.2
+  pulse-enabled: true
+  pulse-period-ticks: 30
+
+pity-tracker:
+  autosave-interval-ticks: 6000
+  mythic-triggers:
+    SkeletalKing: boss_mythic_shard
+    AshenWyrm: boss_mythic_shard
+    VoidReaper: rare_relic
+  pools:
+    boss_mythic_shard:
+      name: "&6Mythic Shard"
+      icon: NETHER_STAR
+      rarity: MYTHIC
+      base-chance: 0.10
+      increment: 0.06
+      hard-pity: 15
+      rewards:
+        money: 500.0
+        commands: []
+        item:
+          material: NETHER_STAR
+          amount: 1
+    rare_relic:
+      name: "&bRare Relic"
+      icon: DIAMOND
+      rarity: EPIC
+      base-chance: 0.05
+      increment: 0.03
+      hard-pity: 30
+      rewards:
+        money: 250.0
+        commands: []
+        item:
+          material: DIAMOND
+          amount: 3
+    common_cache:
+      name: "&aSupply Cache"
+      icon: GOLD_INGOT
+      rarity: RARE
+      base-chance: 0.25
+      increment: 0.10
+      hard-pity: 8
+      rewards:
+        money: 50.0
+        commands: []
+        item:
+          material: GOLD_INGOT
+          amount: 5
+
+rare-announcer:
+  min-rarity: RARE
+  world-source-label: "The World"
+  channels:
+    chat: true
+    title: true
+    actionbar: true
+  title-timing:
+    fade-in-ms: 300
+    stay-ms: 2500
+    fade-out-ms: 600
+  messages:
+    chat: "<gold>%player%</gold> <gray>found</gray> %item% <gray>(</gray>%tier%<gray>)</gray>"
+    title: "%tier%"
+    subtitle: "<gray>%player% found</gray> %item%"
+    actionbar: "<gray>Rare drop:</gray> %item% <gray>(</gray>%tier%<gray>)</gray>"
+  anti-spam:
+    cooldown-seconds: 5
+  discord:
+    enabled: false
+    webhook-url: ""
+    username: "OmniLootEngine"
+    min-interval-ms: 2000
+
+drop-tables:
+  entity-drops:
+    WITHER:
+      - material: NETHER_STAR
+        amount: 1
+        chance: 1.0
+        display-name: "&c&lWither Core Shard"
+        rarity: MYTHIC
+        pity-pool: boss_mythic_shard
+    WARDEN:
+      - material: ECHO_SHARD
+        amount: 2
+        chance: 0.35
+        display-name: "&5&lDeep Echo Relic"
+        rarity: EPIC
+        pity-pool: rare_relic
+    ELDER_GUARDIAN:
+      - material: HEART_OF_THE_SEA
+        amount: 1
+        chance: 0.50
+        display-name: "&9&lAbyssal Heart"
+        rarity: RARE
+        pity-pool: common_cache
+
+gui:
+  filler-material: GRAY_STAINED_GLASS_PANE
+  player:
+    title: "&8OmniLootEngine - Pity & Rarity Rates"
+    size: 45
+    pool-slots: [10, 11, 12, 13, 14, 15, 16]
+    rarity-slots: [28, 29, 30, 31, 32, 33, 34]
+    pool-lore:
+      - "&7Current Streak: &f%counter%"
+      - "&7Base Chance: &e%base%%"
+      - "&7Next Effective Chance: &a%chance%%"
+      - "&7Hard Pity Cap: &c%hardpity%"
+      - "&7Status: %status%"
+    status-guaranteed: "&cGUARANTEED NEXT ROLL"
+    status-active: "&aActive"
+    rarity-lore:
+      - "&7Rank Order: &f%order%"
+      - "&7Beam Enabled: %beam%"
+      - "&7Announce Enabled: %announce%"
+    admin-shortcut-slot: 40
+    admin-shortcut-material: COMPARATOR
+    admin-shortcut-name: "&6Operator Control Panel"
+    admin-shortcut-lore:
+      - "&7Click to open the OmniLootEngine"
+      - "&7module toggle and test menu."
+    close-slot: 44
+    close-material: BARRIER
+    close-name: "&cClose"
+  admin:
+    title: "&8OmniLootEngine - Admin Panel"
+    size: 27
+    buttons:
+      loot-beams:
+        slot: 10
+        enabled-material: LIME_DYE
+        disabled-material: GRAY_DYE
+        name: "&eLoot Beams Module"
+        lore:
+          - "&7Status: %state%"
+          - "&7Active Beams: &f%active_beams%"
+          - "&8Click to toggle module."
+      pity-tracker:
+        slot: 11
+        enabled-material: LIME_DYE
+        disabled-material: GRAY_DYE
+        name: "&ePity Tracker Module"
+        lore:
+          - "&7Status: %state%"
+          - "&7Configured Pools: &f%pool_count%"
+          - "&8Click to toggle module."
+      rare-announcer:
+        slot: 12
+        enabled-material: LIME_DYE
+        disabled-material: GRAY_DYE
+        name: "&eRare Announcer Module"
+        lore:
+          - "&7Status: %state%"
+          - "&7Discord Webhook: &f%discord_state%"
+          - "&8Click to toggle module."
+      drop-tables:
+        slot: 13
+        enabled-material: LIME_DYE
+        disabled-material: GRAY_DYE
+        name: "&eDrop Tables Module"
+        lore:
+          - "&7Status: %state%"
+          - "&7Mob Tables: &f%drop_table_count%"
+          - "&8Click to toggle module."
+      test-drop:
+        slot: 15
+        material: NETHER_STAR
+        name: "&6Spawn Test Rare Drop"
+        lore:
+          - "&7Drops a Mythic test item at your"
+          - "&7location with beam and broadcast."
+          - "&8Click to run test."
+      reload:
+        slot: 16
+        material: BOOK
+        name: "&bReload Configuration"
+        lore:
+          - "&7Reloads config.yml and refreshes"
+          - "&7all active modules."
+          - "&8Click to reload."
+      back:
+        slot: 22
+        material: ARROW
+        name: "&7Back to Player Overview"
+    state-enabled: "&aENABLED"
+    state-disabled: "&cDISABLED"
+
+messages:
+  prefix: "&8[&6OmniLoot&8] &r"
+  no-permission: "&cYou do not have permission to use this command."
+  player-only: "&cThis command can only be executed by a player."
+  player-offline: "&cPlayer &e%player%&c is not online."
+  unknown-pool: "&cUnknown pity pool: &e%pool%&c."
+  unknown-tier: "&cUnknown rarity tier: &e%tier%&c."
+  unknown-module: "&cUnknown module: &e%module%&c. Valid: loot-beams, pity-tracker, rare-announcer, drop-tables."
+  reloaded: "&aOmniLootEngine configuration reloaded."
+  module-toggled: "&7Module &e%module%&7 is now %state%&7."
+  module-disabled: "&cThe &e%module%&c module is currently disabled."
+  test-drop-spawned: "&aSpawned a test &e%tier%&a drop at your location."
+  pity-win: "&a&lPITY WIN! &fYou earned a reward from &e%pool%&f."
+  pity-loss: "&7No luck on &e%pool%&7 - streak &f%counter%&7, next chance &a%chance%%&7."
+  pity-roll-result: "&7Rolled &e%pool%&7 for &f%player%&7: %outcome% &7(streak now &f%counter%&7)."
+  pity-outcome-win: "&aWIN"
+  pity-outcome-loss: "&7loss"
+  pity-reset: "&aReset %scope%&a for &f%player%&a."
+  pity-status-header: "&6&lOmniLootEngine &7- Pity status for &e%player%"
+  pity-status-empty: "&7No pity pools configured."
+  pity-status-line: "&8- &f%pool% &7streak &f%counter%&7, next chance &a%chance%%%hard%"
+  pity-status-hard-tag: " &c(GUARANTEED next)"
+  update-available: "&eA new OmniLootEngine version is available: &f%latest% &7(current: %current%)."
+  test-item-name: "%color%Test %tier% Relic"
